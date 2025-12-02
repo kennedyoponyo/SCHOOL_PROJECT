@@ -1,0 +1,28 @@
+<h2>All Data</h2>
+
+<h3>Teachers</h3>
+{% for t in teachers %}
+<p>{{ t.name }} ({{ t.subject }})</p>
+{% empty %}
+<p>No teachers yet.</p>
+{% endfor %}
+<h3>Students</h3>
+{% for s in students %}
+ <p>
+ {{ s.name }} → Teacher: {{ s.teacher.name }}
+ <br>Courses:
+ {% for c in s.courses.all %}
+ {{ c.title }},
+ {% empty %}
+ None
+ {% endfor %}
+ </p>
+{% empty %}
+ <p>No students yet.</p>
+{% endfor %}
+<h3>Courses</h3>
+{% for c in courses %}
+ <p>{{ c.title }} — {{ c.students.count }} students</p>
+{% empty %}
+ <p>No courses yet.</p>
+{% endfor %}
